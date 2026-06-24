@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>الإدارة العامة للطوارئ والأزمات - أمانة منطقة عسير</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4eadc;
+      color: #2b1b12;
+      direction: rtl;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff1df;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(33, 20, 14, 0.90),
+          rgba(75, 47, 31, 0.78),
+          rgba(139, 104, 70, 0.62)
+        );
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 920px;
+      padding: 40px 25px;
+    }
+
+    .hero-logo {
+      height: 125px;
+      margin-bottom: 22px;
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.40));
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffe0b5;
+      padding: 12px 26px;
+      border-radius: 40px;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: 56px;
+      margin: 12px 0 18px;
+      line-height: 1.45;
+    }
+
+    .hero p {
+      color: #f8ead7;
+      font-size: 21px;
+      line-height: 2;
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .hero-buttons {
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      margin: 7px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9b6b42, #c79b68);
+      color: white;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, #7d512f, #b8895b);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      background: #ffffff;
+      color: #3d281b;
+    }
+
+    .section {
+      padding: 75px 35px;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title span {
+      color: #9b6b42;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      color: #4b2f1f;
+      margin: 10px 0;
+    }
+
+    .section-title p {
+      color: #7a5a3d;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .about-box {
+      background: linear-gradient(135deg, #fffaf2, #ead4b8);
+      padding: 38px;
+      border-radius: 28px;
+      border-right: 7px solid #8b5e3c;
+      box-shadow: 0 14px 35px rgba(43, 27, 18, 0.12);
+      line-height: 2;
+      color: #5f4938;
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fffaf2;
+      border: 1px solid #e1c6a2;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 14px 35px rgba(43, 27, 18, 0.12);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #8b5e3c, #d8a96f);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(43, 27, 18, 0.20);
+    }
+
+    .icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #6b4428, #c59b6a);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      color: #4b2f1f;
+      margin-bottom: 12px;
+      font-size: 21px;
+    }
+
+    .card p {
+      color: #5f4938;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .stats-section {
+      background: linear-gradient(135deg, #24160f, #4b2f1f, #7b5739);
+      padding: 70px 35px;
+      color: #fff1df;
+    }
+
+    .stats-grid {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 25px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 32px 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-box h3 {
+      margin: 0;
+      font-size: 36px;
+      color: #ffe0b5;
+    }
+
+    .stat-box p {
+      color: #e8ccb0;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      margin-top: 35px;
+    }
+
+    .step {
+      background: #fffaf2;
+      padding: 25px;
+      border-radius: 22px;
+      border: 1px solid #e1c6a2;
+      box-shadow: 0 10px 25px rgba(43, 27, 18, 0.10);
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #6b4428;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .step h3 {
+      color: #4b2f1f;
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: #5f4938;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .contact-box {
+      background: #fffaf2;
+      border-radius: 26px;
+      padding: 35px;
+      border: 1px solid #e1c6a2;
+      box-shadow: 0 14px 35px rgba(43, 27, 18, 0.12);
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      color: #4b2f1f;
+      font-size: 25px;
+    }
+
+    .contact-box p {
+      color: #5f4938;
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .hero p {
+        font-size: 17px;
+      }
+
+      .hero-logo {
+        height: 90px;
+      }
+
+      .section {
+        padding: 55px 20px;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="header"></div>
+
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="mid/vid.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <img src="mid/Aseer logo - light.png" alt="شعار أمانة منطقة عسير" class="hero-logo">
+
+      <div class="hero-badge">جاهزية • استجابة • تنسيق • استمرارية</div>
+
+      <h1>الإدارة العامة للطوارئ والأزمات</h1>
+
+      <p>
+        منظومة مؤسسية تعزز الجاهزية، وتدعم إدارة المخاطر، وتنسق الاستجابة
+        للحالات الطارئة بما يضمن استمرارية الخدمات البلدية في منطقة عسير.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-primary">استعراض المهام</a>
+        <a href="#about" class="btn btn-outline">تعرف علينا</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-title">
+      <span>عن الإدارة</span>
+      <h2>منظومة متكاملة لإدارة الطوارئ والأزمات</h2>
+      <p>
+        تعمل الإدارة على رفع الجاهزية التشغيلية وتطوير خطط الاستجابة
+        وتعزيز التنسيق بين الجهات ذات العلاقة.
+      </p>
+    </div>
+
+    <div class="about-box">
+      تسعى الإدارة العامة للطوارئ والأزمات في أمانة منطقة عسير إلى بناء منظومة
+      عمل مرنة وفعالة تعتمد على التخطيط المسبق، سرعة اتخاذ القرار، التنسيق
+      المشترك، واستمرارية المتابعة الميدانية لضمان التعامل الأمثل مع الحالات
+      الطارئة والأزمات المحتملة.
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="section-title">
+      <span>محاور العمل</span>
+      <h2>مهام الإدارة العامة للطوارئ والأزمات</h2>
+      <p>
+        مجموعة من المهام التنظيمية والميدانية التي تدعم سلامة المجتمع
+        واستمرارية الخدمات.
+      </p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="icon">⚠️</div>
+        <h3>إدارة المخاطر</h3>
+        <p>
+          رصد وتحليل المخاطر المحتملة، وتحديد أولويات التعامل معها لحماية
+          الأرواح والممتلكات والمرافق العامة.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📋</div>
+        <h3>خطط الطوارئ</h3>
+        <p>
+          إعداد وتحديث الخطط العامة والتشغيلية لضمان وضوح الأدوار وسرعة التنفيذ
+          وقت الأزمات.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚨</div>
+        <h3>الاستجابة الميدانية</h3>
+        <p>
+          تنسيق البلاغات والفرق الميدانية لضمان سرعة الوصول واحتواء الحدث
+          وتقليل الآثار الناتجة عنه.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🤝</div>
+        <h3>التنسيق المشترك</h3>
+        <p>
+          تعزيز التكامل مع الجهات الحكومية والخدمية ذات العلاقة لضمان إدارة
+          فعالة ومشتركة للأزمات.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <h3>24/7</h3>
+        <p>متابعة مستمرة</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>100%</h3>
+        <p>جاهزية تشغيلية</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>4</h3>
+        <p>محاور رئيسية</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>∞</h3>
+        <p>تحسين وتطوير مستمر</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="section-title">
+      <span>آلية العمل</span>
+      <h2>رحلة التعامل مع البلاغات والأحداث</h2>
+      <p>
+        تبدأ الآلية من استقبال الحدث وتنتهي بالمعالجة والتوثيق والتحسين المستمر.
+      </p>
+    </div>
+
+    <div class="process">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>استقبال البلاغ</h3>
+        <p>تسجيل البلاغ أو الحدث الطارئ ومراجعته وفق البيانات المتاحة.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>تقييم الحالة</h3>
+        <p>تحديد مستوى الخطورة والأولوية والجهات المطلوبة للتعامل مع الحدث.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>توجيه الفرق</h3>
+        <p>تنسيق الفرق الميدانية والجهات ذات العلاقة حسب طبيعة الحالة.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>الإغلاق والتوثيق</h3>
+        <p>متابعة الإجراء حتى الإغلاق، ثم توثيق النتائج والدروس المستفادة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="contact-box">
+      <h3>التواصل مع الإدارة</h3>
+      <p>
+        يمكن تخصيص هذا القسم لاحقًا لإضافة بيانات التواصل الرسمية،
+        أو نموذج بلاغ، أو روابط الخدمات الإلكترونية الخاصة بأمانة منطقة عسير.
+      </p>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <script>
+    function loadTemplate(id, file) {
+      fetch(file)
+        .then(function(response) {
+          if (!response.ok) {
+            throw new Error("تعذر تحميل الملف: " + file);
+          }
+          return response.text();
+        })
+        .then(function(data) {
+          document.getElementById(id).innerHTML = data;
+        })
+        .catch(function(error) {
+          console.error("خطأ في تحميل القالب:", error);
+        });
+    }
+
+    loadTemplate("header", "header.html");
+    loadTemplate("footer", "footer.html");
+  </script>
+
+</body>
+</html>

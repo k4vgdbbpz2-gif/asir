@@ -1,0 +1,281 @@
+<style>
+  .site-header {
+    background: linear-gradient(135deg, #21140e, #4b2f1f, #8b6846);
+    color: #fff1df;
+    padding: 14px 45px;
+    font-family: Tahoma, Arial, sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 8px 28px rgba(33, 20, 14, 0.35);
+  }
+
+  .header-container {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo {
+    height: 70px;
+    width: auto;
+    padding: 8px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .brand-title {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffe0b5;
+  }
+
+  .brand-subtitle {
+    font-size: 14px;
+    color: #e8ccb0;
+    margin-top: 5px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .nav-links a {
+    color: #fff1df;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: #d8a96f;
+  }
+
+  .contact-btn {
+    background: #f1ddc0;
+    color: #2b1b12 !important;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+  }
+
+  .contact-btn:hover {
+    background: #d8a96f;
+    color: #fff !important;
+  }
+
+  .burger-btn {
+    display: none;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.10);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 10002;
+  }
+
+  .burger-btn span {
+    width: 24px;
+    height: 2.5px;
+    background: #fff1df;
+    border-radius: 20px;
+    transition: 0.3s;
+  }
+
+  .burger-btn.active span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+
+  .burger-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger-btn.active span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+
+  .mobile-overlay {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .site-header {
+      padding: 12px 18px;
+    }
+
+    .header-container {
+      flex-direction: row;
+      gap: 12px;
+    }
+
+    .brand {
+      gap: 10px;
+    }
+
+    .logo {
+      height: 56px;
+      padding: 6px;
+      border-radius: 13px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+    }
+
+    .burger-btn {
+      display: flex;
+    }
+
+    .nav-links {
+      position: fixed;
+      top: 0;
+      right: -310px;
+      width: 290px;
+      height: 100vh;
+      background: linear-gradient(180deg, #21140e, #4b2f1f, #8b6846);
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.35);
+      padding: 95px 24px 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      transition: 0.35s ease;
+      z-index: 10001;
+    }
+
+    .nav-links.active {
+      right: 0;
+    }
+
+    .nav-links a {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .contact-btn {
+      text-align: center;
+      background: #f1ddc0 !important;
+      color: #2b1b12 !important;
+    }
+
+    .mobile-overlay {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 8, 0.55);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.3s;
+      z-index: 10000;
+    }
+
+    .mobile-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand-title {
+      font-size: 14px;
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+    }
+
+    .logo {
+      height: 50px;
+    }
+
+    .nav-links {
+      width: 270px;
+      right: -290px;
+    }
+  }
+</style>
+
+<header class="site-header">
+  <div class="header-container">
+
+    <div class="brand">
+      <img src="mid/Aseer logo - light.png" alt="شعار أمانة منطقة عسير" class="logo">
+
+      <div>
+        <div class="brand-title">الإدارة العامة للطوارئ والأزمات</div>
+        <div class="brand-subtitle">أمانة منطقة عسير</div>
+      </div>
+    </div>
+
+    <button class="burger-btn" id="burgerBtn" type="button" onclick="toggleMobileMenu()" aria-label="فتح القائمة">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" onclick="closeMobileMenu()">الرئيسية</a>
+      <a href="index.html#about" onclick="closeMobileMenu()">عن الإدارة</a>
+      <a href="index.html#services" onclick="closeMobileMenu()">المهام</a>
+      <a href="index.html#process" onclick="closeMobileMenu()">آلية العمل</a>
+      <a href="contact.html" class="contact-btn" onclick="closeMobileMenu()">اتصل بنا</a>
+    </nav>
+
+  </div>
+</header>
+
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+
+<script>
+  function toggleMobileMenu() {
+    var burgerBtn = document.getElementById("burgerBtn");
+    var navLinks = document.getElementById("navLinks");
+    var mobileOverlay = document.getElementById("mobileOverlay");
+
+    burgerBtn.classList.toggle("active");
+    navLinks.classList.toggle("active");
+    mobileOverlay.classList.toggle("active");
+  }
+
+  function closeMobileMenu() {
+    var burgerBtn = document.getElementById("burgerBtn");
+    var navLinks = document.getElementById("navLinks");
+    var mobileOverlay = document.getElementById("mobileOverlay");
+
+    burgerBtn.classList.remove("active");
+    navLinks.classList.remove("active");
+    mobileOverlay.classList.remove("active");
+  }
+
+  console.log("تم تحميل الهيدر المتجاوب");
+</script>
